@@ -1,23 +1,25 @@
 # WaveScope
 
-[產品網站](https://superlevin.github.io/WaveScope-Public/) · [下載 Windows 免安裝版](https://github.com/superlevin/WaveScope-Public/releases/tag/v1.16.1) · [所有版本](https://github.com/superlevin/WaveScope-Public/releases)
+[產品網站](https://superlevin.github.io/WaveScope-Public/) · [下載 Windows 免安裝版](https://github.com/superlevin/WaveScope-Public/releases/tag/v1.16.2) · [所有版本](https://github.com/superlevin/WaveScope-Public/releases)
 
 WaveScope 將無線電頻譜、通話紀錄與台中市災情地圖放在同一套 Windows 工具中。可搭配 RTL-SDR FC0013 觀察頻譜與瀑布圖、輪巡多個頻段，並在本機執行 AI 語音辨識。網站中的通話及災情範例為演練資料。
 
 ## 下載與啟動
 
-1. 使用 Windows 10 / 11 x64，下載 [WaveScope-v1.16.1-windows-x64.zip](https://github.com/superlevin/WaveScope-Public/releases/download/v1.16.1/WaveScope-v1.16.1-windows-x64.zip)（約 1.18 GB）及 [SHA-256 校驗檔](https://github.com/superlevin/WaveScope-Public/releases/download/v1.16.1/WaveScope-v1.16.1-windows-x64.zip.sha256)。
-2. 在 PowerShell 執行 `Get-FileHash .\WaveScope-v1.16.1-windows-x64.zip -Algorithm SHA256`，和校驗檔比對。
+1. 使用 Windows 10 / 11 x64，下載 [WaveScope-v1.16.2-windows-x64.zip](https://github.com/superlevin/WaveScope-Public/releases/download/v1.16.2/WaveScope-v1.16.2-windows-x64.zip)（約 1.18 GB）及 [SHA-256 校驗檔](https://github.com/superlevin/WaveScope-Public/releases/download/v1.16.2/WaveScope-v1.16.2-windows-x64.zip.sha256)。
+2. 在 PowerShell 執行 `Get-FileHash .\WaveScope-v1.16.2-windows-x64.zip -Algorithm SHA256`，和校驗檔比對。
 3. 完整解壓到獨立且可寫入的資料夾，閱讀使用說明，再開啟 `WaveScope.exe`。使用相容 NVIDIA 顯卡請安裝顯示驅動。沒有相容 GPU 時可用 CPU。
 4. 從 v1.16.0 起，開啟 WaveScope 就會自動檢查公開版本，按雲朵圖示即可更新或管理備份。無須登入 GitHub。
 
-## v1.16.1 USB 自動復原
+## v1.16.2 一鍵啟用 USB 自動復原
 
-接收器讀取逾時後會自動重連。開啟「掃頻設定 → USB 自動復原」可查看恢復次數。若要在連續傳輸失敗時重啟指定的接收器，可依 [Release 設定說明](https://github.com/superlevin/WaveScope-Public/releases/tag/v1.16.1) 啟用 Windows 專用工作。中斷期間無法補錄，裝置重啟也不保證硬體會完全斷電。
+首次啟動時，只接上一支 RTL-SDR。確認 WinUSB 就緒後，在監控台按「一鍵啟用 USB 自動復原」，再以目前登入帳戶同意 Windows 權限提示。設定完成後立即生效。已設定的電腦無須重複授權。
+
+若選「稍後設定」，仍可使用基本重連。之後可從「掃頻設定 → USB 自動復原」重新偵測、啟用或查看恢復次數。連續兩次傳輸失敗時，Windows 專用工作只會重啟綁定的接收器。中斷期間無法補錄，裝置重啟也不保證硬體會完全斷電。詳見 [Release 設定說明](https://github.com/superlevin/WaveScope-Public/releases/tag/v1.16.2)。
 
 ## 從舊版升級
 
-v1.16.0 正式免安裝版啟動後會檢查新版，按左上角雲朵圖示，選「下載並更新」即可。
+v1.16.0 和 v1.16.1 正式免安裝版啟動後會檢查新版，按左上角雲朵圖示，選「下載並更新」即可。
 
 v1.15.0 及更早版本首次切換至公開更新需手動升級。先在「掃頻設定」選「結束服務」，備份舊資料夾。將新版完整解壓到新的獨立資料夾，首次開啟前把舊版 data 內除 models 外的內容複製到新版 data，保留新版內附模型。以新版 WaveScope.exe 啟動並核對資料，請勿同時啟動兩版。
 
