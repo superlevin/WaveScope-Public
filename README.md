@@ -1,15 +1,19 @@
 # WaveScope
 
-[產品網站](https://superlevin.github.io/WaveScope-Public/) · [下載 Windows 免安裝版](https://github.com/superlevin/WaveScope-Public/releases/tag/v1.15.0) · [所有版本](https://github.com/superlevin/WaveScope-Public/releases)
+[產品網站](https://superlevin.github.io/WaveScope-Public/) · [下載 Windows 免安裝版](https://github.com/superlevin/WaveScope-Public/releases/tag/v1.16.0) · [所有版本](https://github.com/superlevin/WaveScope-Public/releases)
 
 WaveScope 將無線電頻譜、通話紀錄與台中市災情地圖放在同一套 Windows 工具中。可搭配 RTL-SDR FC0013 觀察頻譜與瀑布圖、輪巡多個頻段，並在本機執行 AI 語音辨識。網站中的通話及災情範例為演練資料。
 
 ## 下載與啟動
 
-1. 使用 Windows 10 / 11 x64，下載 [WaveScope-v1.15.0-windows-x64.zip](https://github.com/superlevin/WaveScope-Public/releases/download/v1.15.0/WaveScope-v1.15.0-windows-x64.zip)（約 1.18 GB）及 [SHA-256 校驗檔](https://github.com/superlevin/WaveScope-Public/releases/download/v1.15.0/WaveScope-v1.15.0-windows-x64.zip.sha256)。
-2. 在 PowerShell 執行 `Get-FileHash .\WaveScope-v1.15.0-windows-x64.zip -Algorithm SHA256`，和校驗檔比對。
+1. 使用 Windows 10 / 11 x64，下載 [WaveScope-v1.16.0-windows-x64.zip](https://github.com/superlevin/WaveScope-Public/releases/download/v1.16.0/WaveScope-v1.16.0-windows-x64.zip)（約 1.18 GB）及 [SHA-256 校驗檔](https://github.com/superlevin/WaveScope-Public/releases/download/v1.16.0/WaveScope-v1.16.0-windows-x64.zip.sha256)。
+2. 在 PowerShell 執行 `Get-FileHash .\WaveScope-v1.16.0-windows-x64.zip -Algorithm SHA256`，和校驗檔比對。
 3. 完整解壓到獨立且可寫入的資料夾，閱讀使用說明，再開啟 `WaveScope.exe`。使用相容 NVIDIA 顯卡請安裝顯示驅動。沒有相容 GPU 時可用 CPU。
-4. v1.15.0 內建更新仍需原私人庫權限。沒有權限時請至此庫 Releases 查看新版。手動更新前請先結束程式並備份原目錄。
+4. 從 v1.16.0 起，開啟 WaveScope 就會自動檢查公開版本，按雲朵圖示即可更新或管理備份。無須登入 GitHub。
+
+## 從舊版升級
+
+v1.15.0 及更早版本首次切換至公開更新需手動升級。先在「掃頻設定」選「結束服務」，備份舊資料夾。將新版完整解壓到新的獨立資料夾，首次開啟前把舊版 data 內除 models 外的內容複製到新版 data，保留新版內附模型。以新版 WaveScope.exe 啟動並核對資料，請勿同時啟動兩版。
 
 請只收聽及記錄獲授權的通訊。災情與收容所開設狀況請以主管機關正式公告為準。第三方元件請參閱 ZIP 中的 `third_party` 授權文件。
 
