@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06152a">
+<title>WaveScope｜無線電頻譜監控與防災應變</title>
+<meta name="description" content="從 RTL-SDR 即時瀑布圖、無線電多頻段輪巡，到台中市災情地圖。查看 WaveScope 操作畫面，從 GitHub 下載 Windows 免安裝版。">
+<meta property="og:title" content="WaveScope｜看見無線電波，掌握防災訊息">
+<meta property="og:image" content="https://superlevin.github.io/WaveScope-Public/assets/tower.png">
+<link rel="icon" href="assets/wave.svg">
+<link rel="preload" href="assets/tower.png" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v18M5 13l7 7 7-7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></symbol>
+</svg>
+<main>
+  <section class="hero" id="top">
+    <header class="wrap">
+      <a class="logo" href="#top"><img src="assets/wave.svg" alt="">WaveScope</a>
+      <nav aria-label="主選單">
+        <a href="#features">功能導覽</a>
+        <a href="#system">系統需求</a>
+        <a href="https://github.com/superlevin/WaveScope-Public">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+    </header>
+    <div class="intro wrap">
+      <h1>看見無線電波<span>掌握防災訊息</span></h1>
+      <p>從頻譜掃描、通話轉錄到災情地圖，<br>在同一個畫面核對現場資訊。</p>
+      <div class="actions">
+        <a class="cta" href="https://github.com/superlevin/WaveScope-Public/releases/tag/v1.15.0"><svg aria-hidden="true"><use href="#download"/></svg>下載 Windows 版</a>
+        <a class="text-link" href="#features">功能導覽 <svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <small>v1.15.0　·　Windows 10 / 11 x64</small>
+    </div>
+    <div class="dial" aria-hidden="true">
+      <svg viewBox="0 0 1400 110" preserveAspectRatio="none"><path id="signal"/></svg>
+      <div class="scale"><span>88 MHz</span><span>92.1</span><span>96</span><span>100</span><span>104</span><span>108 MHz</span></div>
+    </div>
+  </section>
+  <section class="wrap features" id="features">
+    <h2>功能導覽</h2>
+    <div class="tabs" role="tablist" aria-label="主要功能">
+      <button id="tab0" type="button" role="tab" aria-selected="true" aria-controls="feature">頻譜監控</button>
+      <button id="tab1" type="button" role="tab" aria-selected="false" aria-controls="feature" tabindex="-1">無線電巡頻</button>
+      <button id="tab2" type="button" role="tab" aria-selected="false" aria-controls="feature" tabindex="-1">防災應變</button>
+    </div>
+    <article id="feature" role="tabpanel" aria-labelledby="tab0">
+      <button type="button" class="shot" aria-label="放大操作畫面" aria-haspopup="dialog"><img width="1920" height="960" src="assets/spectrum.jpg" alt="WaveScope 即時頻譜與 FM 瀑布圖"></button>
+      <div class="copy" aria-live="polite">
+        <h3>從瀑布圖找到訊號</h3>
+        <p>從頻譜尖峰看訊號強度，再沿著瀑布圖的亮線，判斷訊號持續多久。</p>
+        <p>掃描 22 至 1100 MHz，選取頻率試聽，也可以收藏起來，日後再比對。</p>
+        <button type="button" class="text-link zoom" aria-haspopup="dialog">放大畫面 <svg aria-hidden="true"><use href="#out"/></svg></button>
+      </div>
+    </article>
+  </section>
+  <section id="system" class="wrap">
+    <h2>系統需求</h2><p>Windows 10 / 11 x64　·　RTL-SDR 接收器</p>
+    <a class="cta" href="https://github.com/superlevin/WaveScope-Public/releases/tag/v1.15.0">前往 GitHub 下載 <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="assets/wave.svg" alt="">WaveScope</a></footer>
+<dialog aria-label="功能畫面預覽">
+  <form method="dialog"><strong></strong><button aria-label="關閉預覽" autofocus>×</button></form>
+  <div class="preview"><img alt=""></div>
+</dialog>
+</body></html>
