@@ -4,6 +4,12 @@ const shot = panel.querySelector('img')
 const dialog = document.querySelector('dialog')
 const sections = [
   [shot.src, shot.alt, panel.querySelector('h3').textContent, ...[...panel.querySelectorAll('p')].map(p => p.textContent)],
+  ['assets/gain.jpg', '315 和 433.92 MHz 雙頻智慧增益示範', '讓增益跟著訊號調整',
+    '感測中心輪流接收 315 和 433.92 MHz，分別學習訊號強度，遇到削波就自動降低增益。可查看有效接收時間與過濾原因。',
+    '配對車輛輪位、追蹤胎壓，或把自有環境測站加入防災地圖。圖中為示範資料。'],
+  ['assets/spectrum.jpg', 'WaveScope 即時頻譜與 FM 瀑布圖', '從瀑布圖找到訊號',
+    '從頻譜尖峰看訊號強度，再沿著瀑布圖的亮線，判斷訊號持續多久。',
+    '自動辨識 FC0013 或 R820T 系列，依調諧器提供可用範圍和增益檔位。選取頻率試聽、微調或收藏。'],
   ['assets/radio.jpg', '無線電多頻段輪巡與模擬通話字幕', '輪流收聽多個頻段',
     '勾選業餘無線電、FRS 或航空頻段。偵測到通話時，自動停留並顯示繁體字幕，通話結束後繼續巡頻。',
     '開啟錄音，可用時間、頻率或逐字稿搜尋並回放。畫面為演練，請僅收聽與記錄獲授權的通訊。'],
@@ -18,6 +24,8 @@ function select(index) {
   })
   panel.setAttribute('aria-labelledby', tabs[index].id)
   const [src, alt, title, ...paras] = sections[index]
+  shot.width = [1410,1440,1920,1920,1920][index]
+  shot.height = [820,578,960,960,960][index]
   shot.src = src
   shot.alt = alt
   panel.querySelector('h3').textContent = title
@@ -26,7 +34,7 @@ function select(index) {
 tabs.forEach((tab,i) => {
   tab.onclick = () => select(i)
   tab.onkeydown = event => {
-    const next = {ArrowRight:(i+1)%3, ArrowLeft:(i+2)%3, Home:0, End:2}[event.key]
+    const next = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[event.key]
     if(next===undefined) return
     event.preventDefault()
     tabs[next].focus()

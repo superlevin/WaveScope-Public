@@ -42,15 +42,27 @@ article{display:grid;grid-template-columns:67% 1fr;gap:3%;align-items:start}
 .shot:hover{border-color:var(--mint)}
 .shot img{width:100%;height:auto;display:block}
 .copy{padding-top:2.5vw}
-h3{font-size:clamp(22px,3.02vw,48px)}
+h3{font-size:clamp(22px,3.02vw,48px);text-wrap:balance}
 .copy p{text-wrap:pretty;margin-top:1em;font-size:clamp(16px,1.47vw,23px);line-height:1.65;color:#e0e8f3}
 .zoom{margin-top:1.3em;color:var(--mint)}
 .zoom:hover{color:#fff}
 #system,footer{display:flex;align-items:center;border-top:1px solid var(--line);padding:calc(1.65 * var(--unit)) 0}
-#system h2{font-size:clamp(24px,2.64vw,42px);padding-right:1em;margin-right:1em;border-right:1px solid var(--line)}
-#system p{font-size:clamp(16px,1.65vw,26px)}
-#system .cta{font-size:clamp(18px,1.9vw,30px);margin-left:auto}
-footer .logo{font-size:clamp(20px,1.85vw,30px)}
+#system{justify-content:space-between;gap:2em;padding:3em 0 2em}
+#system h2{font-size:clamp(28px,3vw,42px)}
+#system p,.update-info p{font-size:clamp(16px,1.45vw,21px);color:#e0e8f3;line-height:1.75;margin-top:.7em}
+#system .cta{font-size:clamp(18px,1.9vw,28px)}
+.guide,.downloads,dl{display:flex;align-items:center}
+.guide{justify-content:space-between;gap:12px}
+.guide a,.hash{color:var(--mint);font-size:clamp(14px,1.35vw,20px)}
+.guide a:hover,.hash:hover{color:#fff}
+dl{gap:2.5em;flex-wrap:wrap;margin:1.25em 0 .65em}
+dt{font-weight:700;color:var(--mint)}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.requirements small{color:#acbfd4}
+.downloads{flex-direction:column;gap:1em}
+.update-info{margin-bottom:1em}
+.update-info h3{font-size:clamp(22px,2vw,30px)}
+#upgrade{margin-bottom:1.25em}
 #upgrade{font-size:clamp(15px,1.25vw,19px);padding:0 0 1.3em;line-height:1.7}
 #upgrade summary{cursor:pointer;color:var(--mint)}
 #upgrade ol{padding-left:1.5em;color:#e0e8f3}
@@ -89,7 +101,8 @@ html:has(dialog[open]){overflow:hidden}
   .copy p{font-size:17px}
   .tabs{margin:14px 0 22px}
   #system{flex-wrap:wrap;gap:15px;padding:22px 0}
-  #system h2{margin:0;border:0;padding:0}
+  .downloads{align-items:start}
+  dl{gap:10px 24px;font-size:16px}
   #system .cta{margin:0}
   footer{padding:22px 0}
 }
@@ -112,10 +125,15 @@ html:has(dialog[open]){overflow:hidden}
   .scale span:first-child{transform:translateX(6px)}
   .scale span:last-child{transform:translateX(-6px)}
   h2{font-size:32px}
-  .tabs button{flex:1;font-size:clamp(14px,4vw,18px);padding:10px 0}
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);row-gap:5px}
+  .tabs button{grid-column:span 2;min-width:0;justify-content:center;flex:1;font-size:clamp(14px,4vw,18px);padding:10px 0}
+  .tabs button:nth-child(-n+2){grid-column:span 3}
   #system{align-items:flex-start;flex-direction:column;gap:12px}
   #system p{font-size:15px}
   .copy p{font-size:16px}
 }
 @media(max-width:365px){nav a:first-child{display:none}.actions .cta{font-size:17px}.hero{background-position:64% bottom}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(min-width:631px) and (max-width:900px){.tabs button{font-size:16px;padding-inline:.55em;flex:1 0 auto}}
+@media(max-width:370px){.guide{flex-wrap:wrap}.tabs button{font-size:13px}.intro small{font-size:11px}}
